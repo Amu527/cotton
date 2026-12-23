@@ -2540,13 +2540,13 @@ function syncPush(){
   SYNC.t=setTimeout(function(){
     var rv=Date.now();
     const body=JSON.stringify({rev:rv,data:DB,auth:authGet()});
-    fetch(API_DATA,{method:'POST',headers:{'Content-Type':'application/json','X-Sync-Key':API_KEY},body:body})
+    fetch(API_DATA,{method:'POST',headers:{'Content-Type':'application/json'},body:body})
       .then(function(r){return r.text()}).then(function(){SYNC.rev=rv}).catch(function(){});
   },400);
 }
 function syncPull(force){
   if(SYNC.mode!=='server')return;
-  fetch(API_DATA,{cache:'no-store',headers:{'X-Sync-Key':API_KEY}}).then(function(r){return r.text()}).then(function(t){
+  fetch(API_DATA,{cache:'no-store',headers:{}}).then(function(r){return r.text()}).then(function(t){
     var o=null;try{o=t?JSON.parse(t):null}catch(e){}
     if(!o)return;
     SYNC.rev=o.rev||0;
@@ -2564,7 +2564,7 @@ function syncPull(force){
 }
 function syncBoot(){
   if(!/^https?:$/i.test(location.protocol)){SYNC.ready=true;return}
-  fetch(API_DATA,{cache:'no-store',headers:{'X-Sync-Key':API_KEY}}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+  fetch(API_DATA,{cache:'no-store',headers:{}}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
     var o=null;try{o=t?JSON.parse(t):null}catch(e){}
     SYNC.mode='server';SYNC.rev=(o&&o.rev)||0;SYNC.ready=true;
     if(o&&o.auth&&!authGet()){authSet(o.auth);try{if(lgMode==='setup')showGate('login')}catch(e){}}
@@ -2572,7 +2572,7 @@ function syncBoot(){
     const st=document.getElementById('syncStatus');if(st)st.textContent=syncStatusText();
     setInterval(function(){
       if(SYNC.mode!=='server')return;
-      fetch(API_DATA,{cache:'no-store',headers:{'X-Sync-Key':API_KEY}}).then(function(r){return r.text()}).then(function(t2){
+      fetch(API_DATA,{cache:'no-store',headers:{}}).then(function(r){return r.text()}).then(function(t2){
         var x=null;try{x=t2?JSON.parse(t2):null}catch(e){}
         if(!x||typeof x.rev!=='number')return;
         if(x.rev>SYNC.rev){

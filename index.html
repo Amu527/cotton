@@ -135,7 +135,18 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;gap
 .fut-det b{color:var(--green-d)}
 @media(max-width:900px){.nav-grid{grid-template-columns:repeat(2,1fr);grid-template-areas:"title title" "a b" "c d" "e f" "g h" "i j"}}
 @media(max-width:760px){.kpi-row{grid-template-columns:1fr}.fut{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}
-.nav-card{padding:12px 6px}.nav-center .t1{font-size:17px;letter-spacing:2px}}
+.nav-card{padding:12px 6px}.nav-center .t1{font-size:17px;letter-spacing:2px}
+ /* 首页期货卡：仅手机端再缩小一档（电脑端不受影响） */
+ #page_nav .card:first-child{padding:10px 11px;margin-bottom:10px}
+ #page_nav .card:first-child h2{font-size:13.5px;margin-bottom:6px;gap:4px;flex-wrap:wrap;line-height:1.35}
+ #page_nav .card:first-child h2 .tag{font-size:10px}
+ #page_nav .fut{gap:6px;margin-bottom:7px}
+ #page_nav .fut-box{padding:6px 5px;border-radius:8px}
+ #page_nav .fut-box>div:first-child{font-size:10px;line-height:1.3}
+ #page_nav .fut-box .n{font-size:13px;margin-top:1px;line-height:1.25}
+ #page_nav .fut-box .u{font-size:9px;line-height:1.3;margin-top:1px}
+ #page_nav .formula{font-size:10.5px;line-height:1.65;padding:7px 9px;border-left-width:3px}
+ #page_nav .formula b{font-size:11px}}
 
 #page_fixed th,#page_fixed td{padding:10px 9px;vertical-align:middle}
 #page_fixed th{font-size:12.5px;letter-spacing:.3px;white-space:nowrap}
